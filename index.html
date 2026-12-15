@@ -1,49 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Futurize | Career guidance for students</title>
+    <meta name="description" content="Futurize is a free career guidance website. Answer 14 simple questions and discover the career fields that match your interests.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/indexstyles.css">
+</head>
+<body>
 
-<html>
-    <head>
-        <title>THE FUTURIZE</title>
-        <link rel="stylesheet" href="css/indexstyles.css">
-    </head>
+    <!-- ===== Navbar ===== -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" fill="#FF6B4A"/>
+                <path d="M9 21 L15 13 L19 17 L24 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Futurize
+        </a>
 
-    <body>
-        <nav class="navbar">
-            <div class="logo">Futurize</div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="quiz.php">Quiz</a></li>
                 <li><a href="dashboard.php">Career</a></li>
-                <li><a href="loginpage.html">Login</a></li>
+                <li><a href="loginpage.html" class="btn btn-small">Login</a></li>
             </ul>
         </nav>
-            <section class="hero">
-                <h1>From Confusion to Clarity</h1>
-                <p>Your Future Starts here.</p>
-                <a href="loginpage.html" class="cta">Begin</a>
-            </section>
+    </header>
 
-            <section class="info">
-                <h2>What is Futurize?</h2>
-                <p>Futurize is a free career counseling website that helps you make smart career decisions based on your skills, interests, and goals. <br>Whether you're unsure or curious, we're here to guide you.</p>
-            </section>
+    <main>
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>From confusion<br>to <span class="highlight">clarity</span></h1>
+                <p>Not sure which career is right for you? Answer a few simple questions about what you enjoy, and Futurize shows the career fields that fit you best.</p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary">Get started</a>
+                    <a href="#how" class="btn btn-ghost">How it works</a>
+                </div>
+                <ul class="hero-facts">
+                    <li><strong>14</strong> questions</li>
+                    <li><strong>~3</strong> minutes</li>
+                    <li><strong>7</strong> career fields</li>
+                </ul>
+            </div>
 
-            <section class="info">
-                <h2>Why you need Futurize?</h2>
-                <p> 77% of employees worldwide are not engaged at work. ~ gallup report 2023<br>
-                    35% of workers said they regret their current career choice. ~ ZipRecruiter survey USA 2022<br>
-                    45% of indian professionals said they are in a job that does not match their skills or interests ~ LinkedIn Survey 2022<br>
-                    so its better to choose a career of your interest than regreting over in surveys
-                    and the cherry on the top is this is free.
-                </p>
-            </section>
-            
-            <footer class="footer">
-                    <p>&copy; 2025 Futurize | Designed by Iman Shekh</p>
-                    <div class="socials">
-                        <a href="https://www.linkedin.com/in/iman-shekh-2b9459378" target="_blank">LinkedIn</a> |
-                        <a href="https://www.instagram.com/iman.shekh._" target="_blank">Instagram</a>
-                    </div>
-            </footer>
+            <!-- Illustration: a winding path with milestones (pure SVG, no image files) -->
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 400 380" class="path-svg">
+                    <circle cx="300" cy="90" r="70" fill="#FFE2C6"/>
+                    <circle cx="90" cy="300" r="50" fill="#FDE6D8"/>
+                    <path class="road" d="M40 340 C 140 340, 120 250, 200 240 S 300 200, 260 140 S 300 60, 360 50"
+                          stroke="#2B2D6E" stroke-width="22" fill="none" stroke-linecap="round"/>
+                    <path class="road-line" d="M40 340 C 140 340, 120 250, 200 240 S 300 200, 260 140 S 300 60, 360 50"
+                          stroke="#FFF8F0" stroke-width="3" fill="none" stroke-dasharray="10 12" stroke-linecap="round"/>
 
-    </body>
+                    <g class="milestone m1">
+                        <circle cx="120" cy="300" r="14" fill="#FFB347" stroke="#fff" stroke-width="4"/>
+                        <rect x="20" y="245" width="92" height="30" rx="15" fill="#fff"/>
+                        <text x="66" y="265" text-anchor="middle">Explore</text>
+                    </g>
+                    <g class="milestone m2">
+                        <circle cx="245" cy="205" r="14" fill="#FFB347" stroke="#fff" stroke-width="4"/>
+                        <rect x="272" y="190" width="100" height="30" rx="15" fill="#fff"/>
+                        <text x="322" y="210" text-anchor="middle">Discover</text>
+                    </g>
+                    <g class="milestone m3">
+                        <line x1="360" y1="50" x2="360" y2="8" stroke="#2B2D6E" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M360 10 L392 20 L360 32 Z" fill="#FF6B4A"/>
+                        <rect x="240" y="20" width="92" height="30" rx="15" fill="#fff"/>
+                        <text x="286" y="40" text-anchor="middle">Decide</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ===== How it works ===== -->
+        <section class="section" id="how">
+            <div class="section-head reveal">
+                <h2>How it works</h2>
+            </div>
+            <div class="steps">
+                <div class="step-card reveal">
+                    <div class="step-num">1</div>
+                    <h3>Create your account</h3>
+                    <p>Sign up with your name and email. It takes less than a minute.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">2</div>
+                    <h3>Answer 14 questions</h3>
+                    <p>Simple questions about what you enjoy and what you're good at. No right or wrong answers.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">3</div>
+                    <h3>See your career match</h3>
+                    <p>Get the career field that fits you best, with job ideas you can explore next.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Career fields ===== -->
+        <section class="section section-alt">
+            <div class="section-head reveal">
+                <h2>The 7 career fields</h2>
+                <p>Your answers are scored across these fields to find where you fit best.</p>
+            </div>
+            <div class="fields">
+                <div class="field-card reveal"><h3>Technology and engineering</h3><p>Software developer, web designer, data analyst</p></div>
+                <div class="field-card reveal"><h3>Business and management</h3><p>Manager, marketer, entrepreneur</p></div>
+                <div class="field-card reveal"><h3>Creative and media</h3><p>Graphic designer, writer, video editor</p></div>
+                <div class="field-card reveal"><h3>Healthcare and science</h3><p>Doctor, lab technician, pharmacist</p></div>
+                <div class="field-card reveal"><h3>Education and social work</h3><p>Teacher, counselor, social worker</p></div>
+                <div class="field-card reveal"><h3>Law and government</h3><p>Lawyer, PSI, civil service officer</p></div>
+                <div class="field-card reveal"><h3>Trades and practical careers</h3><p>Mechanic, chef, electrician</p></div>
+            </div>
+        </section>
+
+        <!-- ===== Why it matters (stats) ===== -->
+        <section class="section">
+            <div class="section-head reveal">
+                <h2>Why choosing well matters</h2>
+                <p>A lot of people end up in jobs that don't suit them.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card reveal">
+                    <div class="stat-num"><span class="count" data-target="77">0</span>%</div>
+                    <p>of employees worldwide are not engaged at work</p>
+                    <span class="source">Gallup, 2023</span>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-num"><span class="count" data-target="35">0</span>%</div>
+                    <p>of workers regret their current career choice</p>
+                    <span class="source">ZipRecruiter survey, USA, 2022</span>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-num"><span class="count" data-target="45">0</span>%</div>
+                    <p>of Indian professionals are in a job that doesn't match their skills or interests</p>
+                    <span class="source">LinkedIn survey, 2022</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Final call to action ===== -->
+        <section class="cta-band reveal">
+            <h2>Ready to find your path?</h2>
+            <p>14 questions, about 3 minutes, no cost.</p>
+            <a href="register.html" class="btn btn-light">Start now</a>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <a href="index.html" class="logo logo-light">Futurize</a>
+                <p>Free career guidance that helps students choose with confidence.</p>
+            </div>
+            <div class="footer-links">
+                <a href="quiz.php">Quiz</a>
+                <a href="loginpage.html">Login</a>
+                <a href="register.html">Sign up</a>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/iman-shekh-2b9459378" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.instagram.com/iman.shekh._" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2025 Futurize | Designed by Iman Shekh</p>
+    </footer>
+
+    <script>
+        // Mobile menu open/close
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', open);
+        });
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Navbar gets a shadow after scrolling
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 10));
+
+        // Count a number up from 0 to its target
+        function countUp(el) {
+            const target = +el.dataset.target;
+            const duration = 1200;
+            const start = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                el.textContent = Math.round(target * progress);
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // Fade sections in when they scroll into view; start stat counters
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                entry.target.querySelectorAll('.count').forEach(countUp);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
 </html>

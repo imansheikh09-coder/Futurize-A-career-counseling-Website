@@ -1,34 +1,97 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Futurize</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | Futurize</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/loginstyles.css">
-    
-
 </head>
 <body>
-    <iframe src="index.html" class="bg-iframe"></iframe>
-     <nav class="navbar">
-            <div class="logo">Futurize</div>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="dashboard.php">Career</a></li>
-                <li><a href="loginpage.html">Login</a></li>
-            </ul>
+    <aside class="side">
+        <a href="index.html" class="logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" fill="#FF6B4A"/>
+                <path d="M9 21 L15 13 L19 17 L24 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Futurize
+        </a>
 
-        </nav>
-        <div class="login-container" >
-            <h2>Welcome Back</h2>
-            <h3>Login to your account</h3>
-            <form action="login.php" method="POST">
-                <input class="ul" type="text" name="username" placeholder="Username" required>
-                <input class="ul" type="password" name="password" placeholder="Password" required>
-                <button type="submit">Login</button>
-                
-                <p class="register-link">Don't have an account? <a href="register.html">   Sign up</a></p>
-            </form>
+        <div class="intro">
+            <h1>Pick up where<br>you <span>left off</span></h1>
+            <p>Log in to take the career quiz and see which fields suit you.</p>
+            <svg class="path" viewBox="0 0 360 140" aria-hidden="true">
+                <path d="M10 120 C 90 120, 90 60, 170 60 S 260 20, 340 20" stroke="#4A4D93" stroke-width="16" fill="none" stroke-linecap="round"/>
+                <path d="M10 120 C 90 120, 90 60, 170 60 S 260 20, 340 20" stroke="#2B2D6E" stroke-width="2" stroke-dasharray="8 10" fill="none"/>
+                <circle cx="170" cy="60" r="9" fill="#FFB347"/>
+                <circle cx="340" cy="20" r="9" fill="#FF6B4A"/>
+            </svg>
         </div>
+
+        <small>&copy; 2025 Futurize</small>
+    </aside>
+
+    <main class="main">
+        <p class="top-link">New here? <a href="register.html">Create an account</a></p>
+
+        <div class="form-box">
+            <h2>Log in</h2>
+            <p class="sub">Use the email you signed up with.</p>
+
+            <div class="message" id="message" role="alert"></div>
+
+            <form action="login.php" method="POST">
+                <input type="hidden" name="next" id="next" value="">
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="show-btn" data-for="password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit">Log in</button>
+            </form>
+
+            <p class="switch">Don't have an account? <a href="register.html">Sign up</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Show a message based on the page address, e.g. loginpage.html?error=invalid
+        const params = new URLSearchParams(location.search);
+        const messages = {
+            invalid:    ['error',   'Wrong email or password. Try again.'],
+            registered: ['success', 'Account created. Log in to continue.'],
+            quiz:       ['info',    'Log in first to take the career quiz.'],
+            loggedout:  ['success', "You've been logged out."]
+        };
+        const key = params.get('error') || (params.has('registered') && 'registered') || params.get('next') || (params.has('loggedout') && 'loggedout');
+        if (messages[key]) {
+            const box = document.getElementById('message');
+            box.className = 'message ' + messages[key][0];
+            box.textContent = messages[key][1];
+        }
+
+        // After login, send the user back to the quiz if that's where they were going
+        if (params.get('next') === 'quiz') document.getElementById('next').value = 'quiz';
+
+        // Show / hide password
+        document.querySelectorAll('.show-btn').forEach(btn => btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.for);
+            const hidden = input.type === 'password';
+            input.type = hidden ? 'text' : 'password';
+            btn.textContent = hidden ? 'Hide' : 'Show';
+        }));
+    </script>
 </body>
 </html>

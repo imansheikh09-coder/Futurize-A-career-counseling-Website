@@ -1,32 +1,33 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 include 'db.php';
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
-
-    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ?");
-    $stmt->bind_param("s", $username);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows > 0) {
-        $user = $result->fetch_assoc();
-        if (password_verify($password, $user['password'])) {
-            $_SESSION['username'] = $user['username'];
-            header("Location: dashboard.php");
-            exit();
-        } else {
-            echo "<script>alert('⚠️ Incorrect password!'); window.location.href='loginpage.html';</script>";
-        }
-    } else {
-        echo "<script>alert('⚠️ Username not found!'); window.location.href='loginpage.html';</script>";
-    }
-
-    $stmt->close();
-    $conn->close();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: loginpage.html");
+    exit();
 }
+
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
+$next = $_POST['next'] ?? '';
+
+$stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$user = $stmt->get_result()->fetch_assoc();
+$stmt->close();
+$conn->close();
+
+// Same message for wrong email or wrong password, so nobody can find out which emails are registered.
+if ($user && password_verify($password, $user['password'])) {
+    session_regenerate_id(true);
+    $_SESSION['username'] = $user['username'];
+    // Only allow known pages here, never a URL typed by the user
+    header("Location: " . ($next === 'quiz' ? "quiz.php" : "dashboard.php"));
+    exit();
+}
+
+$back = "loginpage.html?error=invalid" . ($next === 'quiz' ? "&next=quiz" : "");
+header("Location: $back");
+exit();
 ?>

@@ -1,38 +1,103 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Futurize</title>
-    <link rel="stylesheet" href="css/registerstyles.css">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up | Futurize</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/loginstyles.css">
 </head>
 <body>
-    <iframe src="index.html" class="bg-iframe"></iframe>
-     <nav class="navbar">
-            <div class="logo">Futurize</div>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="dashboard.php">Career</a></li>
-                <li><a href="loginpage.html">Login</a></li>
-            </ul>
+    <aside class="side">
+        <a href="index.html" class="logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" fill="#FF6B4A"/>
+                <path d="M9 21 L15 13 L19 17 L24 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Futurize
+        </a>
 
-        </nav>
-
-
-        <div class="register-container" >
-            <h2>Welcome to Futurize</h2>
-            <h3>Create an Account</h3>
-            <form action="register.php" method="POST">
-                <div class="names">  
-                    <input class="ul" type="text" name="fname" placeholder="First name" required>
-                    <input class="ul" type="text" name="lname" placeholder="Last name" required>
-                </div>
-                <input class="ul" type="email" name="email" placeholder="Email" required>
-                <input class="ul" type="password" name="pass" placeholder="Enter your password" required>
-                <button type="submit">Create Account</button>
-                <p class="login-link">Already have an account? <a href="loginpage.html">    Sign in</a></p>
-            </form>
+        <div class="intro">
+            <h1>Start with<br>a <span>free account</span></h1>
+            <p>Sign up, answer 14 questions about what you enjoy, and see which career fields fit you.</p>
+            <svg class="path" viewBox="0 0 360 140" aria-hidden="true">
+                <path d="M10 120 C 90 120, 90 60, 170 60 S 260 20, 340 20" stroke="#4A4D93" stroke-width="16" fill="none" stroke-linecap="round"/>
+                <path d="M10 120 C 90 120, 90 60, 170 60 S 260 20, 340 20" stroke="#2B2D6E" stroke-width="2" stroke-dasharray="8 10" fill="none"/>
+                <circle cx="10" cy="120" r="9" fill="#FFB347"/>
+                <circle cx="340" cy="20" r="9" fill="#FF6B4A"/>
+            </svg>
         </div>
+
+        <small>&copy; 2025 Futurize</small>
+    </aside>
+
+    <main class="main">
+        <p class="top-link">Already have an account? <a href="loginpage.html">Log in</a></p>
+
+        <div class="form-box">
+            <h2>Create your account</h2>
+            <p class="sub">It takes less than a minute.</p>
+
+            <div class="message" id="message" role="alert"></div>
+
+            <form action="register.php" method="POST">
+                <div class="row">
+                    <div class="field">
+                        <label for="fname">First name</label>
+                        <input type="text" id="fname" name="fname" autocomplete="given-name" required>
+                    </div>
+                    <div class="field">
+                        <label for="lname">Last name</label>
+                        <input type="text" id="lname" name="lname" autocomplete="family-name" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="pass">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="pass" name="pass" minlength="6" autocomplete="new-password" required>
+                        <button type="button" class="show-btn" data-for="pass">Show</button>
+                    </div>
+                    <p class="hint">At least 6 characters</p>
+                </div>
+
+                <button type="submit" class="submit">Create account</button>
+            </form>
+
+            <p class="switch">Already have an account? <a href="loginpage.html">Log in</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Show a message based on the page address, e.g. register.html?error=exists
+        const messages = {
+            exists:  'That email is already registered. Log in instead.',
+            short:   'Password needs at least 6 characters.',
+            invalid: 'Fill in all fields with a valid email.',
+            failed:  "Couldn't create your account. Try again."
+        };
+        const error = new URLSearchParams(location.search).get('error');
+        if (messages[error]) {
+            const box = document.getElementById('message');
+            box.className = 'message error';
+            box.textContent = messages[error];
+        }
+
+        // Show / hide password
+        document.querySelectorAll('.show-btn').forEach(btn => btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.for);
+            const hidden = input.type === 'password';
+            input.type = hidden ? 'text' : 'password';
+            btn.textContent = hidden ? 'Hide' : 'Show';
+        }));
+    </script>
 </body>
 </html>

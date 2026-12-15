@@ -1,34 +1,43 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 include 'db.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $fname = trim($_POST['fname']);
-  $lname = trim($_POST['lname']);
-  $email = trim($_POST['email']);
-  $password = $_POST['pass'];
-  $username = $fname . " " . $lname;
-
-  $check = $conn->prepare("SELECT * FROM users WHERE email = ?");
-  $check->bind_param("s", $email);
-  $check->execute();
-  $result = $check->get_result();
-
-  if ($result->num_rows > 0) {
-    echo "<script>alert('⚠️ Email already registered!'); window.location.href='register.html';</script>";
-  } else {
-    $hashed = password_hash($password, PASSWORD_DEFAULT);
-    $insert = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
-    $insert->bind_param("sss", $username, $email, $hashed);
-
-    if ($insert->execute()) {
-      echo "<script>alert('✅ Registration successful! Please login.'); window.location.href='loginpage.html';</script>";
-    } else {
-      echo "<script>alert('❌ Database Error: " . addslashes($conn->error) . "'); window.location.href='register.html';</script>";
-    }
-  }
-} else {
-  echo "<script>alert('Please submit the form properly.'); window.location.href='register.html';</script>";
+function back_to_form($error) {
+    header("Location: register.html?error=" . $error);
+    exit();
 }
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: register.html");
+    exit();
+}
+
+$fname = trim($_POST['fname'] ?? '');
+$lname = trim($_POST['lname'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['pass'] ?? '';
+$username = $fname . " " . $lname;
+
+// Check the input on the server too, not only in the browser
+if ($fname === '' || $lname === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) back_to_form("invalid");
+if (strlen($password) < 6) back_to_form("short");
+
+$check = $conn->prepare("SELECT id FROM users WHERE email = ?");
+$check->bind_param("s", $email);
+$check->execute();
+if ($check->get_result()->num_rows > 0) back_to_form("exists");
+
+$hashed = password_hash($password, PASSWORD_DEFAULT);
+$insert = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+$insert->bind_param("sss", $username, $email, $hashed);
+
+try {
+    $insert->execute();
+} catch (mysqli_sql_exception $e) {
+    // Log the real error for the developer; show the user only a simple message.
+    error_log("Futurize register failed: " . $e->getMessage());
+    back_to_form("failed");
+}
+
+header("Location: loginpage.html?registered=1");
+exit();
 ?>
