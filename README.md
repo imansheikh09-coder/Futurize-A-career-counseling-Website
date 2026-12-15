@@ -67,7 +67,7 @@ Database settings are in `db.php` (default: user `root`, no password, database `
 
 ## Project Purpose
 
-This project was developed during my **internship at iThub (Dec 2025 – Jan 2026)** to demonstrate full-stack web development skills, including:
+This project was built during my **internship at iThub (Dec 2025 – Jan 2026)**, and improved later (new design, login-protected quiz). It demonstrates full-stack web development skills, including:
 
 * Frontend development
 * Backend programming
